@@ -1,0 +1,3 @@
+started with simple file structure by creating package.json to point all the commands and dependencies 
+then there is a root structure of src at top 
+ 
