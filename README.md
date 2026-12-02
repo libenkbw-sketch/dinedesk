@@ -12,4 +12,4 @@ curl localhost:3000/health
 
 ## Documentation
 - [Build journal](docs/journal/) - every step, start to finish
-- [Architecture decisions](docs/adr/)
+- [Architecture decisions](docs/adr/)    end
