@@ -8,8 +8,11 @@ Backend for a multi-branch restaurant platform: menus, reservations, orders, pay
 
 ```bash
 npm install
+cp .env.example .env      # then set your database password
+npm run db:migrate
+npm run db:seed
 npm run dev
-curl localhost:3000/health
+curl localhost:3000/ready
 ```
 
 ## Checks
