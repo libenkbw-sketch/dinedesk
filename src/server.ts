@@ -1,26 +1,7 @@
-import pg from 'pg';
-import { buildApp } from './app.js';
-import { getDatabaseUrl, getPort } from './config.js';
+import Fastify from 'fastify';
+const app = Fastify({ logger: true });
 
-// A pool keeps a few open connections and lends them out per query.
-const pool = new pg.Pool({ connectionString: getDatabaseUrl(), max: 10 });
+app.get('/health', async () => ({ status: 'ok' }));
 
-const app = buildApp({ logger: true, db: pool });
-
-// When the app closes, close the database connections too.
-app.addHook('onClose', async () => {
-  await pool.end();
-});
-
-// Graceful shutdown: finish in-flight requests, then exit.
-for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-  process.once(signal, () => {
-    app.log.info({ signal }, 'shutting down');
-    app.close().then(
-      () => process.exit(0),
-      () => process.exit(1),
-    );
-  });
-}
-
-await app.listen({ port: getPort(), host: '0.0.0.0' });
+const port = Number(process.env.PORT ?? 3000);
+await app.listen({ port, host: '0.0.0.0' });

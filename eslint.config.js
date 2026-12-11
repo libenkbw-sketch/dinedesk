@@ -14,9 +14,5 @@ export default defineConfig(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
-  {
-    files: ['scripts/**/*.ts'],
-    rules: { 'no-console': 'off' },
-  },
   prettier,
 );

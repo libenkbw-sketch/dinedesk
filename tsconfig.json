@@ -3,11 +3,12 @@
     "target": "ES2023",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "rootDir": "src",
+    "outDir": "dist",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "sourceMap": true,
-    "noEmit": true
+    "sourceMap": true
   },
-  "include": ["src", "test", "scripts", "vitest.config.ts"]
+  "include": ["src"]
 }
