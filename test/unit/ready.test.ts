@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildApp, type Queryable } from '../src/app.js';
+import { buildApp, type Queryable } from '../../src/app.js';
 
 // Stubs: tiny fake databases that behave exactly the way each test needs.
 const healthyDb: Queryable = { query: async () => ({ rows: [{ '?column?': 1 }] }) };

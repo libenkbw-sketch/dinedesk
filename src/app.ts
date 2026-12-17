@@ -13,6 +13,7 @@ export interface AppOptions extends FastifyServerOptions {
  * Builds the Fastify app with all routes registered, without starting it.
  * Tests call this and use app.inject(); server.ts calls it and then listen().
  */
+
 export function buildApp({ db, ...fastifyOptions }: AppOptions = {}) {
   const app = Fastify(fastifyOptions);
 

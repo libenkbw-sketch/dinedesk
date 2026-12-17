@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getDatabaseUrl, getPort } from '../src/config.js';
+import { getDatabaseUrl, getPort } from '../../src/config.js';
 
 describe('getPort', () => {
   it('defaults to 3000 when PORT is not set', () => {

@@ -2,30 +2,32 @@
   "name": "dinedesk",
   "version": "1.0.0",
   "main": "index.js",
-  "lint-staged": {
-    "*.{ts,js}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,md,yml,yaml}": "prettier --write"
-  },
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
-    "start": "node --env-file-if-exists=.env dist/server.js",
-    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts up",
-    "db:status": "tsx --env-file-if-exists=.env scripts/migrate.ts status",
-    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
     "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
+    "test:integration": "vitest run --project integration",
     "test:coverage": "vitest run --coverage",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts up",
+    "db:status": "tsx --env-file-if-exists=.env scripts/migrate.ts status",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
     "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,js}": [
+      "eslint --fix",
+      "prettier --write",
+      "vitest related --run --project unit"
+    ],
+    "*.{json,md,yml,yaml}": "prettier --write"
   },
   "keywords": [],
   "author": "",

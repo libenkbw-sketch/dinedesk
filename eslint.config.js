@@ -15,7 +15,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['scripts/**/*.ts'],
+    files: ['scripts/**/*.ts', 'learning/**/*.ts'],
     rules: { 'no-console': 'off' },
   },
   prettier,
