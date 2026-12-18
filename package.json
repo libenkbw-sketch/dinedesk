@@ -21,6 +21,7 @@
     "reservations": "tsx --env-file-if-exists=.env scripts/try-reservations.ts",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
+    "api": "tsx --env-file-if-exists=.env scripts/try-api.ts",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "menu": "tsx --env-file-if-exists=.env scripts/show-menu.ts",
@@ -36,7 +37,8 @@
   "description": "",
   "dependencies": {
     "fastify": "^5.12.8",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

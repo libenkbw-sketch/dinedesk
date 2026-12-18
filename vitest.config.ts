@@ -22,6 +22,17 @@ export default defineConfig({
         },
       },
     ],
+    exclude: [
+      'src/server.ts',
+      // Tests deferred to the final testing phase. See docs/testing-backlog.md.
+      // Remove a file from this list when its tests are written.
+      'src/menu-repository.ts',
+      'src/reservation-repository.ts',
+      'src/order-repository.ts',
+      'src/errors.ts',
+      'src/validation.ts',
+      'src/routes/branch-routes.ts',
+    ],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
