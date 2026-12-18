@@ -65,3 +65,58 @@ FROM (VALUES
   ('Cheeseburger',  'Bacon',          3.00)
 ) AS m (item_name, name, price_delta)
 JOIN app.menu_item AS i ON i.name = m.item_name;
+
+-- Dining tables (part 2). The table only exists after migration 0010, so this
+-- block checks first and quietly skips when it is not there yet.
+DO $$
+BEGIN
+  IF to_regclass('app.dining_table') IS NULL THEN
+    RAISE NOTICE 'app.dining_table does not exist yet: skipping dining tables';
+    RETURN;
+  END IF;
+
+  INSERT INTO app.dining_table (branch_id, label, seats)
+  SELECT b.branch_id, t.label, t.seats
+  FROM (VALUES
+    ('ADD01', 'T1', 2),
+    ('ADD01', 'T2', 2),
+    ('ADD01', 'T3', 4),
+    ('ADD01', 'T4', 6),
+    ('MEL01', 'T1', 2),
+    ('MEL01', 'T2', 4),
+    ('MEL01', 'T3', 8),
+    ('NYC01', 'T1', 4),
+    ('NYC01', 'T2', 4)
+  ) AS t (branch_code, label, seats)
+  JOIN app.branch AS b ON b.code = t.branch_code;
+END
+$$;
+
+-- Reservations (part 2). Dated TOMORROW (in UTC) so the sample data never goes stale.
+-- Skipped when the table does not exist yet.
+DO $$
+DECLARE
+  tomorrow date := (now() AT TIME ZONE 'UTC')::date + 1;
+BEGIN
+  IF to_regclass('app.reservation') IS NULL THEN
+    RAISE NOTICE 'app.reservation does not exist yet: skipping reservations';
+    RETURN;
+  END IF;
+
+  INSERT INTO app.reservation (table_id, customer_name, customer_phone, party_size, during, status, notes)
+  SELECT t.table_id, r.customer_name, r.customer_phone, r.party_size,
+         tstzrange((tomorrow + r.starts) AT TIME ZONE 'UTC',
+                   (tomorrow + r.ends)   AT TIME ZONE 'UTC', '[)'),
+         r.status, r.notes
+  FROM (VALUES
+    ('ADD01', 'T3', 'Selam Bekele',  '+251 91 000 0001', 4, time '18:00', time '20:00', 'booked',    'Birthday'),
+    ('ADD01', 'T4', 'Yonas Tadesse', '+251 91 000 0002', 6, time '19:30', time '21:30', 'booked',    NULL),
+    ('ADD01', 'T1', 'Marta Haile',   '+251 91 000 0003', 2, time '12:00', time '13:00', 'cancelled', 'Cancelled by phone'),
+    ('MEL01', 'T2', 'Liam Wilson',   '+61 400 000 001',  3, time '08:00', time '09:30', 'booked',    'Window seat if possible'),
+    ('MEL01', 'T3', 'Chloe Brown',   '+61 400 000 002',  8, time '09:00', time '11:00', 'booked',    NULL),
+    ('NYC01', 'T1', 'Noah Davis',    '+1 212 000 0001',  4, time '23:00', time '23:45', 'booked',    NULL)
+  ) AS r (branch_code, table_label, customer_name, customer_phone, party_size, starts, ends, status, notes)
+  JOIN app.branch AS b       ON b.code = r.branch_code
+  JOIN app.dining_table AS t ON t.branch_id = b.branch_id AND t.label = r.table_label;
+END
+$$;
