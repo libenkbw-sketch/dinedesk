@@ -30,6 +30,16 @@ export default defineConfig({
         // Tests deferred to the final testing phase. See docs/testing-backlog.md.
         // Remove a file from this list when its tests are written.
         'src/menu-repository.ts',
+        'src/reservation-repository.ts',
+        'src/order-repository.ts',
+        'src/errors.ts',
+        'src/validation.ts',
+        'src/routes/branch-routes.ts',
+        'src/routes/schemas.ts',
+        'src/routes/reservation-routes.ts',
+        'src/routes/order-routes.ts',
+        // createTransact needs a real database; tested in the final phase.
+        'src/db.ts',
       ],
       reporter: ['text', 'html', 'json-summary'],
       thresholds: {

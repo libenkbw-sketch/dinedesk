@@ -20,6 +20,7 @@
     "lint": "eslint .",
     "reservations": "tsx --env-file-if-exists=.env scripts/try-reservations.ts",
     "lint:fix": "eslint . --fix",
+    "race": "tsx --env-file-if-exists=.env scripts/try-race.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
