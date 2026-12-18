@@ -20,9 +20,11 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
+    "orders": "tsx --env-file-if-exists=.env scripts/try-orders.ts",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "reservations": "tsx --env-file-if-exists=.env scripts/try-reservations.ts",
     "test:coverage": "vitest run --coverage",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "prepare": "husky"
