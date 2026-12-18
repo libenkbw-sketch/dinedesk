@@ -1,12 +1,14 @@
 import Fastify, { type FastifyServerOptions } from 'fastify';
+import type { Db } from './db.js';
+import { registerErrorHandling } from './errors.js';
+import { branchRoutes } from './routes/branch-routes.js';
+import { reservationRoutes } from './routes/reservation-routes.js';
 
-/** The only thing the app needs from a database: the ability to run a query. */
-export interface Queryable {
-  query: (sql: string) => Promise<unknown>;
-}
+/** Kept so older code that imports "Queryable" still compiles. Use Db in new code. */
+export type Queryable = Db;
 
 export interface AppOptions extends FastifyServerOptions {
-  db?: Queryable;
+  db?: Db;
 }
 
 /**
@@ -15,6 +17,9 @@ export interface AppOptions extends FastifyServerOptions {
  */
 export function buildApp({ db, ...fastifyOptions }: AppOptions = {}) {
   const app = Fastify(fastifyOptions);
+
+  // One place decides what every error response looks like.
+  registerErrorHandling(app);
 
   // Liveness: is the process up? Never touches the database.
   app.get('/health', async () => ({ status: 'ok' }));
@@ -32,6 +37,12 @@ export function buildApp({ db, ...fastifyOptions }: AppOptions = {}) {
       return reply.code(503).send({ status: 'not_ready', database: 'down' });
     }
   });
+
+  // The API itself needs a database. Every API route lives under /api/v1.
+  if (db) {
+    app.register(branchRoutes(db), { prefix: '/api/v1' });
+    app.register(reservationRoutes(db), { prefix: '/api/v1' });
+  }
 
   return app;
 }
